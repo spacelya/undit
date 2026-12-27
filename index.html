@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>un.dit — wear the unsaid</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9e9e4;--fg:#17181c;--card:#fff;--dot:#e5391f;--line:#bdbdb6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#17181c;--fg:#eeeee9;--card:#23252b;--line:#484b54}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+header,main,footer{max-width:980px;margin:auto;padding:20px}
+.logo{font-size:2rem;font-weight:800;letter-spacing:-.04em}
+.logo b,h1 b{color:var(--dot)}
+h1{font-size:clamp(2.4rem,8vw,4.5rem);line-height:1;letter-spacing:-.04em;margin:10px 0 30px}
+.shop{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+.preview{background:var(--card);padding:16px;position:sticky;top:0}
+svg{width:100%;max-height:52vh;display:block}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend,label{font-weight:600;display:block;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{font-weight:400;border:1px solid var(--line);padding:8px 14px;margin:0;cursor:pointer}
+.opts label:has(:checked){background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.opts label:has(:focus-visible){outline:3px solid var(--dot)}
+.opts input{position:absolute;opacity:0}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:11px;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);margin-bottom:12px}
+button{width:100%;padding:16px;font:inherit;font-weight:600;background:var(--dot);color:#fff;border:0;cursor:pointer}
+.total{font-size:1.6rem;font-weight:800}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer}
+[hidden]{display:none!important}
+.langs{position:relative}
+.langs svg{width:30px;height:20px;max-height:none;display:block}
+#menu{position:absolute;inset-inline-end:0;top:110%;display:flex;gap:6px;background:var(--card);padding:6px;z-index:5;border:1px solid var(--line)}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,.filters button,.card button{width:auto;padding:8px 14px;font-size:.95rem;background:none;color:var(--fg);border:1px solid var(--line)}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.filters{display:flex;gap:8px;margin-bottom:18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.card{background:var(--card);padding:12px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:1rem;flex:1}
+</style>
+</head>
+<body>
+<header><div class="logo" dir="ltr">un<b>.</b>dit</div>
+<nav><button id="goShop"></button><div class="langs"><button id="flag" aria-label="Language" aria-expanded="false"></button><div id="menu" hidden><button data-lang="en" aria-label="English"></button><button data-lang="fr" aria-label="Français"></button><button data-lang="ar" aria-label="العربية"></button></div></div></nav></header>
+<main>
+<h1>Wear the unsaid<b>.</b></h1>
+<section id="catalogue">
+<div class="filters"><button data-f="all"></button><button data-f="Hoodie"></button><button data-f="T-shirt"></button></div>
+<div class="grid" id="grid"></div>
+</section>
+<div class="shop" id="orderView" hidden>
+  <div class="preview">
+    <svg viewBox="0 0 300 320" role="img" aria-label="Hoodie preview">
+      <g id="hoodie" fill="#1b1b1f" stroke="#77777f" stroke-width="2" stroke-linejoin="round">
+        <path d="M105 55 L60 75 L20 250 L55 262 L82 160 L80 300 L220 300 L218 160 L245 262 L280 250 L240 75 L195 55 Z"/>
+        <path d="M105 55 C105 0 195 0 195 55 C180 90 120 90 105 55Z"/>
+      </g>
+      <path id="pocket" d="M108 285 L118 235 L182 235 L192 285" fill="none" stroke="#77777f" stroke-width="2"/>
+      <text id="mark" x="180" y="115" font-size="14" font-weight="800" text-anchor="middle">un.dit</text>
+      <text id="print" text-anchor="middle" font-weight="800"></text>
+    </svg>
+    <div id="side" style="text-align:center"></div>
+  </div>
+
+  <form id="order">
+    <fieldset><legend id="garLegend"></legend><div class="opts">
+      <label><input type="radio" name="gar" value="Hoodie" checked>Hoodie</label>
+      <label><input type="radio" name="gar" value="T-shirt">T-shirt</label>
+    </div></fieldset>
+    <fieldset><legend>Design</legend><div class="opts">
+      <label><input type="radio" name="type" value="ready" checked>Our quotes (300 DH)</label>
+      <label><input type="radio" name="type" value="own">Your own text (330 DH)</label>
+    </div></fieldset>
+    <div id="readyBox"><label for="quote">Quote</label>
+      <select id="quote"><option>Still building</option><option>Slow progress is still progress</option><option>Quiet work, loud results</option><option>My own pace</option><option>Low battery, high hopes</option><option>Replying tomorrow</option></select>
+    </div>
+    <div id="ownBox" hidden><label for="own">Your text (30 characters max)</label>
+      <input type="text" id="own" maxlength="30" placeholder="Say it here">
+      <fieldset><legend>Where to print it</legend><div class="opts">
+        <label><input type="radio" name="pos" value="Back" checked>Back</label>
+        <label><input type="radio" name="pos" value="Front">Front</label>
+        <label><input type="radio" name="pos" value="Sleeve">Sleeve</label>
+      </div></fieldset>
+      <fieldset><legend>Text colour</legend><div class="opts">
+        <label><input type="radio" name="ink" value="White" checked>White</label>
+        <label><input type="radio" name="ink" value="Black">Black</label>
+        <label><input type="radio" name="ink" value="Red">Red</label>
+      </div></fieldset>
+    </div>
+    <fieldset><legend>Hoodie colour</legend><div class="opts">
+      <label><input type="radio" name="col" value="Black" checked>Black</label>
+      <label><input type="radio" name="col" value="White">White</label>
+      <label><input type="radio" name="col" value="Sand">Sand</label>
+    </div></fieldset>
+    <fieldset><legend>Size</legend><div class="opts">
+      <label><input type="radio" name="size" value="S" required>S</label>
+      <label><input type="radio" name="size" value="M">M</label>
+      <label><input type="radio" name="size" value="L">L</label>
+      <label><input type="radio" name="size" value="XL">XL</label>
+    </div></fieldset>
+    <label for="name">Full name</label><input type="text" id="name" required autocomplete="name">
+    <label for="phone">Phone</label><input type="tel" id="phone" required autocomplete="tel">
+    <label for="city">City</label><input type="text" id="city" required>
+    <label for="address">Address</label><textarea id="address" rows="2" required></textarea>
+    <p><span class="total" id="total"></span><br>Free delivery. Pay cash when it arrives.<span id="deposit" hidden> Custom text needs a 100 DH deposit first.</span></p>
+    <button>Order on WhatsApp</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div>
+
+<details><summary>Size help</summary><p>Not sure? Send us your height and weight on WhatsApp before ordering.</p></details>
+<details><summary>Delivery and exchanges</summary><p>Delivery is free. We confirm every order on WhatsApp. If we make a mistake, we replace the hoodie. Custom text hoodies can’t be returned for a change of mind. We check your text and can refuse offensive or protected content.</p></details>
+<details><summary>Your privacy</summary><p>We use your name, phone and address only to handle and deliver your order.</p></details>
+</main>
+<footer>un.dit, Morocco</footer>
+<script>
+const PHONE = "212600000000"; // put your WhatsApp number here, without + or leading 0
+const $ = id => document.getElementById(id);
+const f = $("order");
+const BASE = {Hoodie:300, "T-shirt":150};
+const SHAPE = {Hoodie:$("hoodie").innerHTML, "T-shirt":'<path d="M105 55 L50 80 L20 140 L60 160 L82 130 L80 300 L220 300 L218 130 L240 160 L280 140 L250 80 L195 55 C180 85 120 85 105 55Z"/>'};
+const val = n => f.querySelector(`[name=${n}]:checked`)?.value || "";
+const fills = {Black:"#1b1b1f", White:"#fafafa", Sand:"#c9b595", Red:"#e5391f"};
+
+function wrap(words, max){
+  const lines = [""];
+  words.split(/\s+/).forEach(w => {
+    const i = lines.length - 1;
+    if (lines[i] && (lines[i] + " " + w).length > max) lines.push(w);
+    else lines[i] = (lines[i] + " " + w).trim();
+  });
+  return lines;
+}
+function order(){
+  const own = val("type") === "own";
+  return {own, text: own ? $("own").value.trim() : $("quote").value,
+    pos: own ? val("pos") : "Back", gar: val("gar"), price: BASE[val("gar")] + (own ? 30 : 0), col: val("col"),
+    ink: own ? val("ink") : (val("col") === "Black" ? "White" : "Black")};
+}
+function draw(){
+  const o = order();
+  $("ownBox").hidden = !o.own;
+  $("readyBox").hidden = o.own;
+  $("deposit").hidden = !o.own;
+  $("total").textContent = o.price + " DH";
+  $("hoodie").innerHTML = SHAPE[o.gar];
+  $("hoodie").setAttribute("fill", fills[o.col]);
+  const back = o.pos === "Back";
+  $("pocket").style.display = back || o.gar !== "Hoodie" ? "none" : "";
+  $("mark").style.display = back ? "none" : "";
+  $("mark").setAttribute("fill", o.col === "Black" ? "#fff" : "#17181c");
+  $("side").textContent = back ? T("backView") : T("frontView");
+
+  const t = $("print"), sleeve = o.pos === "Sleeve";
+  const lines = wrap(o.text || T("own"), sleeve ? 30 : 13);
+  const x = sleeve ? 0 : 150, y = sleeve ? 0 : 160;
+  t.textContent = "";
+  t.setAttribute("fill", fills[o.ink]);
+  t.setAttribute("font-size", sleeve ? 9 : 17);
+  t.setAttribute("transform", sleeve ? (o.gar === "Hoodie" ? "translate(50 170) rotate(-77)" : "translate(52 118) rotate(-55)") : "");
+  lines.forEach((l, i) => {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+    s.setAttribute("x", x);
+    s.setAttribute("y", y + i * 21);
+    s.textContent = l;
+    t.appendChild(s);
+  });
+}
+const L = {en:0, fr:1, ar:2};
+const D = {
+ h1:["Wear the unsaid.","Portez le non-dit.","البس ما لا يُقال."],
+ shop:["Catalogue","Catalogue","المنتجات"], all:["All","Tout","الكل"],
+ Hoodie:["Hoodies","Sweats à capuche","هوديز"], "T-shirt":["T-shirts","T-shirts","تيشيرتات"],
+ choose:["Choose","Choisir","اختر"], garment:["Item","Article","المنتج"], design:["Design","Design","التصميم"],
+ ready:["Our quotes","Nos citations","عباراتنا"], yours:["Your own text","Votre texte","نصك الخاص"],
+ quote:["Quote","Citation","العبارة"], text:["Your text (30 characters max)","Votre texte (30 caractères max)","نصك (30 حرفاً كحد أقصى)"],
+ own:["Your text","Votre texte","نصك"], where:["Where to print it","Emplacement","مكان الطباعة"],
+ Back:["Back","Dos","الظهر"], Front:["Front","Devant","الأمام"], Sleeve:["Sleeve","Manche","الكم"],
+ ink:["Text colour","Couleur du texte","لون النص"], colour:["Item colour","Couleur de l’article","لون المنتج"],
+ White:["White","Blanc","أبيض"], Black:["Black","Noir","أسود"], Red:["Red","Rouge","أحمر"], Sand:["Sand","Sable","رملي"],
+ size:["Size","Taille","المقاس"], name:["Full name","Nom complet","الاسم الكامل"], phone:["Phone","Téléphone","الهاتف"],
+ city:["City","Ville","المدينة"], address:["Address","Adresse","العنوان"],
+ free:["Free delivery. Pay cash when it arrives.","Livraison gratuite. Paiement à la réception.","التوصيل مجاني. الدفع عند الاستلام."],
+ deposit:[" Custom text needs a 100 DH deposit first."," Un acompte de 100 DH est demandé pour un texte personnalisé."," النص الخاص يتطلب عربوناً قدره 100 درهم."],
+ buy:["Order on WhatsApp","Commander sur WhatsApp","اطلب عبر واتساب"],
+ backView:["Back view","Vue de dos","من الخلف"], frontView:["Front view","Vue de face","من الأمام"],
+ empty:["Type the text you want printed.","Écrivez le texte à imprimer.","اكتب النص الذي تريد طباعته."],
+ send:["Press send in WhatsApp to finish your order.","Appuyez sur Envoyer dans WhatsApp pour terminer.","اضغط على إرسال في واتساب لإتمام الطلب."],
+ s1:["Size help","Aide pour la taille","المساعدة في المقاس"],
+ p1:["Send us your height and weight on WhatsApp before ordering.","Envoyez-nous votre taille et votre poids sur WhatsApp avant de commander.","أرسل لنا طولك ووزنك عبر واتساب قبل الطلب."],
+ s2:["Delivery and exchanges","Livraison et échanges","التوصيل والاستبدال"],
+ p2:["Delivery is free. We replace items if we make a mistake. Custom items can’t be returned for a change of mind. We can refuse offensive or protected text.","Livraison gratuite. Nous remplaçons l’article en cas d’erreur de notre part. Les articles personnalisés ne sont pas repris pour un changement d’avis. Nous pouvons refuser un texte offensant ou protégé.","التوصيل مجاني. نستبدل المنتج إذا كان الخطأ منا. لا تُرجع المنتجات المخصصة بسبب تغيير الرأي. يمكننا رفض النصوص المسيئة أو المحمية."],
+ s3:["Your privacy","Vos données","خصوصيتك"],
+ p3:["We use your name, phone and address only to handle your order.","Nous utilisons votre nom, téléphone et adresse uniquement pour votre commande.","نستعمل اسمك وهاتفك وعنوانك لمعالجة طلبك فقط."]
+};
+let lang = "en", filter = "all";
+const T = k => D[k][L[lang]];
+const all = q => [...document.querySelectorAll(q)];
+function show(order){ $("catalogue").hidden = order; $("orderView").hidden = !order; scrollTo(0,0); }
+function catalogue(){
+  $("grid").textContent = "";
+  all("#quote option").forEach(opt => ["Hoodie","T-shirt"].forEach(g => {
+    if (filter !== "all" && filter !== g) return;
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<svg viewBox="0 0 300 320" fill="#1b1b1f" stroke="#77777f" stroke-width="2">${SHAPE[g]}<text x="150" y="180" fill="#fff" stroke="none" font-size="15" text-anchor="middle" font-weight="800"></text></svg><h3 dir="ltr"></h3><div>${BASE[g]} DH</div><button></button>`;
+    c.querySelector("text").textContent = opt.value.length > 20 ? opt.value.slice(0,18) + "…" : opt.value;
+    c.querySelector("h3").textContent = opt.value;
+    const b = c.querySelector("button"); b.textContent = T("choose");
+    b.onclick = () => {
+      f.querySelector(`[name=gar][value="${g}"]`).checked = true;
+      f.querySelector("[name=type][value=ready]").checked = true;
+      $("quote").value = opt.value; draw(); show(true);
+    };
+    $("grid").appendChild(c);
+  }));
+}
+const flag = body => `<svg viewBox="0 0 30 20" aria-hidden="true">${body}</svg>`;
+const FLAGS = {
+ en: flag('<path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#b22234" stroke-width="1.54" d="M0 .8h30M0 3.9h30M0 6.9h30M0 10h30M0 13.1h30M0 16.2h30M0 19.2h30"/><path fill="#3c3b6e" d="M0 0h13v10.8H0z"/><path stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0 2.5" d="M1.5 2h11M2.7 4.3h9M1.5 6.6h11M2.7 8.9h9"/>'),
+ fr: flag('<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#002395" d="M0 0h10v20H0z"/><path fill="#ed2939" d="M20 0h10v20H20z"/>'),
+ ar: flag('<path fill="#c1272d" d="M0 0h30v20H0z"/><path fill="none" stroke="#006233" stroke-width="1" d="M15 5l2.94 9.05L10.24 8.45h9.52l-7.7 5.6z"/>')
+};
+function menu(open){ $("menu").hidden = !open; $("flag").setAttribute("aria-expanded", open); }
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  $("flag").innerHTML = FLAGS[l];
+  all("[data-lang]").forEach(b => { b.innerHTML = FLAGS[b.dataset.lang]; b.hidden = b.dataset.lang === l; });
+  menu(false);
+  all("[data-f]").forEach(b => { b.textContent = T(b.dataset.f); b.setAttribute("aria-pressed", b.dataset.f === filter); });
+  $("goShop").textContent = T("shop");
+  document.querySelector("h1").textContent = T("h1");
+  $("garLegend").textContent = T("garment");
+  const lg = all("legend"), keys = ["design","where","ink","colour","size"];
+  lg.slice(1).forEach((e,i) => e.textContent = T(keys[i]));
+  all(".opts input").forEach(i => { if (D[i.value] && i.name !== "gar") i.parentNode.lastChild.textContent = T(i.value); });
+  const types = all("[name=type]");
+  types[0].parentNode.lastChild.textContent = T("ready");
+  types[1].parentNode.lastChild.textContent = T("yours") + " (+30 DH)";
+  [["quote","quote"],["own","text"],["name","name"],["phone","phone"],["city","city"],["address","address"]]
+    .forEach(([id,k]) => document.querySelector(`label[for=${id}]`).textContent = T(k));
+  $("own").placeholder = T("own");
+  $("total").nextSibling.nextSibling.textContent = T("free");
+  $("deposit").textContent = T("deposit");
+  f.querySelector("button").textContent = T("buy");
+  all("details").forEach((d,i) => { d.children[0].textContent = T("s"+(i+1)); d.children[1].textContent = T("p"+(i+1)); });
+  catalogue(); draw();
+}
+all("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+$("flag").onclick = () => menu($("menu").hidden);
+all("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; setLang(lang); });
+$("goShop").onclick = () => show(false);
+f.addEventListener("input", draw);
+f.addEventListener("submit", e => {
+  e.preventDefault();
+  const o = order();
+  if (!o.text) { $("msg").textContent = T("empty"); $("own").focus(); return; }
+  const message = [
+    "New un.dit order",
+    `Text: ${o.text}${o.own ? " (custom)" : ""}`,
+    `Print: ${o.pos}, ${o.ink}`,
+    `${o.gar}: ${o.col}, size ${val("size")}`,
+    `Language: ${lang}`,
+    `Total: ${o.price} DH`,
+    `Name: ${$("name").value}`,
+    `Phone: ${$("phone").value}`,
+    `Address: ${$("address").value}, ${$("city").value}`
+  ].join("\n");
+  $("msg").textContent = T("send");
+  location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`;
+});
+setLang("en");
+</script>
+</body>
+</html>
